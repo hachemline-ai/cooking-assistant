@@ -1,0 +1,1457 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7EE;
+    --bg-panel:#FFFFFF;
+    --bg-panel-2:#F4EEE0;
+    --chalk:#2B2A25;
+    --chalk-dim:#7A7365;
+    --mustard:#E0982C;
+    --sage:#4C7A54;
+    --rust:#C1502E;
+    --tan:#D8C9A3;
+    --line:rgba(43,42,37,0.12);
+    --line-strong:rgba(43,42,37,0.22);
+    --radius:10px;
+    --shadow:0 1px 2px rgba(43,42,37,0.06), 0 4px 14px rgba(43,42,37,0.05);
+  }
+  *{box-sizing:border-box;}
+  body,html{margin:0;padding:0;}
+  .pl-root{
+    background:var(--bg);
+    color:var(--chalk);
+    font-family:'Work Sans',sans-serif;
+    min-height:100vh;
+    padding:0 0 60px 0;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(224,152,44,0.06), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(76,122,84,0.05), transparent 50%);
+  }
+  .pl-wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  .pl-hero{padding:44px 0 28px 0;border-bottom:2px dashed var(--line);display:flex;align-items:center;gap:18px;}
+  .pl-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mustard);margin:0 0 8px 0;
+  }
+  .pl-title{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:40px;line-height:1.08;margin:0 0 10px 0;
+  }
+  .pl-sub{color:var(--chalk-dim);font-size:15.5px;max-width:520px;line-height:1.55;margin:0;}
+
+  @media (max-width:600px){
+    .pl-wrap{padding:0 16px;}
+    .pl-hero{padding:28px 0 22px 0;gap:12px;}
+    .pl-title{font-size:28px;}
+    .pl-h2{font-size:21px;}
+    .pl-recipe{padding:16px;}
+    .pl-badge{width:40px;height:40px;border-radius:13px;}
+  }
+
+  /* ILLUSTRATED BADGES */
+  .pl-badge{
+    width:52px;height:52px;border-radius:16px;background:var(--bg-panel-2);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:var(--shadow);
+  }
+  .pl-badge svg{width:70%;height:70%;}
+  .pl-badge.large{width:64px;height:64px;border-radius:18px;}
+
+  /* SECTIONS */
+  .pl-section{padding:34px 0;border-bottom:1px dashed var(--line);}
+  .pl-section:last-child{border-bottom:none;}
+  .pl-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap;}
+  .pl-section-head-left{display:flex;align-items:center;gap:14px;}
+  .pl-h2{
+    font-family:'Fraunces',serif;font-size:24px;margin:0;font-weight:600;
+  }
+  .pl-hint{font-size:13px;color:var(--chalk-dim);font-family:'IBM Plex Mono',monospace;}
+
+  /* QUICK ADD */
+  .pl-addbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:flex-start;}
+  .pl-iconbtn-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;}
+  .pl-iconbtn-wrap span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--chalk-dim);}
+  .pl-input-wrap{position:relative;flex:1;min-width:220px;}
+  .pl-textinput{
+    width:100%;
+    background:var(--bg-panel);border:1px solid var(--line-strong);
+    color:var(--chalk);padding:12px 14px;border-radius:var(--radius);
+    font-family:'Work Sans',sans-serif;font-size:14.5px;
+  }
+  .pl-textinput:focus{outline:2px solid var(--mustard);outline-offset:1px;}
+  .pl-textinput::placeholder{color:var(--chalk-dim);}
+  .pl-typo-suggest{
+    position:absolute;top:100%;left:0;right:0;margin-top:4px;
+    background:var(--bg-panel);border:1px solid var(--line-strong);border-radius:8px;
+    padding:7px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:var(--shadow);z-index:5;
+  }
+  .pl-typo-suggest .label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--chalk-dim);width:100%;}
+  .pl-typo-suggest button{
+    background:var(--bg-panel-2);border:1px solid var(--line-strong);border-radius:999px;
+    padding:5px 11px;font-size:12.5px;cursor:pointer;color:var(--chalk);font-family:'Work Sans',sans-serif;
+  }
+  .pl-typo-suggest button:hover{border-color:var(--sage);color:var(--sage);}
+  .pl-iconbtn{
+    background:var(--bg-panel);border:1px solid var(--line-strong);
+    color:var(--chalk);width:46px;height:46px;border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+    flex-shrink:0;
+  }
+  .pl-iconbtn:hover{transform:translateY(-1px);border-color:var(--mustard);}
+  .pl-iconbtn:active{transform:translateY(0px);}
+  .pl-iconbtn.recording{background:var(--rust);border-color:var(--rust);color:#FFFFFF;}
+  .pl-iconbtn:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+  .pl-btn{
+    font-family:'Work Sans',sans-serif;font-weight:600;font-size:14.5px;
+    background:var(--mustard);color:#FFFFFF;border:none;border-radius:var(--radius);
+    padding:12px 20px;cursor:pointer;transition:transform .12s ease, filter .12s ease;
+    box-shadow:var(--shadow);
+  }
+  .pl-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .pl-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+  .pl-btn.secondary{background:transparent;color:var(--chalk);border:1px solid var(--line-strong);box-shadow:none;}
+  .pl-btn.secondary:hover{border-color:var(--mustard);}
+  .pl-btn.small{padding:7px 13px;font-size:12.5px;}
+  .pl-btn:focus-visible, .pl-btn.secondary:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+
+  .pl-status{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--sage);min-height:18px;margin-bottom:10px;}
+  .pl-status.err{color:var(--rust);}
+
+  /* CHIPS */
+  .pl-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .pl-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--bg-panel-2);border:1px solid var(--line-strong);
+    padding:7px 8px 7px 13px;border-radius:999px;font-size:13.5px;
+  }
+  .pl-chip.staged{border-color:var(--mustard);}
+  .pl-chip button{
+    background:rgba(43,42,37,0.06);border:none;color:var(--chalk-dim);
+    width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pl-chip button:hover{background:var(--rust);color:#FFFFFF;}
+  .pl-chip button.moveOne:hover{background:var(--sage);}
+  .pl-empty{color:var(--chalk-dim);font-size:13.5px;font-style:italic;}
+
+  /* STAPLE SUGGESTION BANNER */
+  .pl-staple-banner{
+    margin-top:12px;background:var(--bg-panel-2);border:1px dashed var(--mustard);
+    border-radius:var(--radius);padding:12px 14px;
+  }
+  .pl-staple-banner p{margin:0 0 9px 0;font-size:13px;color:var(--chalk);}
+  .pl-staple-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;}
+  .pl-staple-row .actions{display:flex;gap:6px;flex-shrink:0;}
+
+  /* GOALS FORM */
+  .pl-goalgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  @media (max-width:560px){.pl-goalgrid{grid-template-columns:1fr;}}
+  .pl-field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--chalk-dim);margin-bottom:6px;}
+  .pl-field input[type=number], .pl-field input[type=text]{
+    width:100%;background:var(--bg-panel);border:1px solid var(--line-strong);
+    color:var(--chalk);padding:10px 12px;border-radius:var(--radius);font-size:14px;font-family:'Work Sans',sans-serif;
+  }
+  .pl-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .pl-tag{
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line-strong);
+    font-size:13px;cursor:pointer;background:transparent;color:var(--chalk-dim);
+    font-family:'Work Sans',sans-serif;
+  }
+  .pl-tag.on{background:var(--sage);border-color:var(--sage);color:#FFFFFF;font-weight:600;}
+  .pl-tag.single.on{background:var(--mustard);border-color:var(--mustard);color:#FFFFFF;}
+  .pl-tag:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+
+  /* PANTRY LIST */
+  .pl-shelf-scroll{
+    max-height:320px;overflow-y:auto;border-top:1px dashed var(--line);
+    scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+  }
+  .pl-shelf-scroll::-webkit-scrollbar{width:6px;}
+  .pl-shelf-scroll::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;}
+  .pl-cat-heading{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--sage);padding:12px 2px 6px 2px;
+  }
+  .pl-shelf-list{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));
+    gap:0;
+  }
+  .pl-shelf-list li{
+    display:flex;align-items:center;gap:9px;
+    padding:8px 10px 8px 2px;border-bottom:1px dashed var(--line);
+    font-size:14px;
+  }
+  .pl-shelf-list li label{display:flex;align-items:center;gap:9px;cursor:pointer;width:100%;}
+  .pl-shelf-list input[type=checkbox]{
+    appearance:none;width:19px;height:19px;border-radius:50%;border:1.8px solid var(--line-strong);
+    flex-shrink:0;cursor:pointer;position:relative;background:var(--bg-panel);
+  }
+  .pl-shelf-list input[type=checkbox]:checked{background:var(--sage);border-color:var(--sage);}
+  .pl-shelf-list input[type=checkbox]:checked::after{
+    content:'';position:absolute;left:6px;top:2.5px;width:4px;height:8px;
+    border:solid #FFFFFF;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  @media (max-width:480px){
+    .pl-shelf-list{grid-template-columns:repeat(2, 1fr);}
+  }
+  .pl-shelf-list .pl-empty{grid-column:1/-1;border-bottom:none;}
+  .pl-shelf-add-tile{padding:8px 10px 8px 2px;border-bottom:1px dashed var(--line);grid-column:1/-1;}
+  .pl-add-inline{
+    background:none;border:none;color:var(--sage);cursor:pointer;font-size:13.5px;
+    font-family:'Work Sans',sans-serif;padding:0;display:flex;align-items:center;gap:6px;
+  }
+  .pl-add-inline .pl-plus{font-weight:700;}
+  .pl-shelf-inline-input{
+    width:100%;background:var(--bg-panel);border:1px solid var(--sage);border-radius:6px;
+    padding:4px 8px;font-size:13.5px;font-family:'Work Sans',sans-serif;color:var(--chalk);
+  }
+
+  .pl-shelf-toolbar{display:flex;justify-content:space-between;margin-top:12px;gap:8px;}
+  .pl-manage-btn{
+    background:transparent;border:1px solid var(--line-strong);color:var(--chalk-dim);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:8px 14px;border-radius:999px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  }
+  .pl-manage-btn:hover{border-color:var(--mustard);color:var(--chalk);}
+  .pl-manage-btn:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+
+  .pl-manage-panel{
+    margin-top:14px;background:var(--bg-panel);border:1px solid var(--line-strong);
+    border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+  }
+  .pl-manage-panel .pl-addbar{margin-bottom:12px;}
+  .pl-manage-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .pl-manage-row:last-child{border-bottom:none;}
+  .pl-manage-row .name{display:flex;flex-direction:column;}
+  .pl-manage-row .name small{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--chalk-dim);}
+  .pl-manage-row button{
+    background:rgba(193,80,46,0.1);border:1px solid transparent;color:var(--rust);
+    width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .pl-manage-row button:hover{background:var(--rust);color:#FFFFFF;}
+
+  .pl-chip.suggestion{
+    background:transparent;border:1px dashed var(--line-strong);color:var(--chalk-dim);
+    cursor:pointer;padding:7px 13px;
+  }
+  .pl-chip.suggestion:hover{border-color:var(--sage);color:var(--sage);border-style:solid;}
+  .pl-chip.suggestion .pl-plus{color:var(--sage);font-weight:700;}
+
+  /* RECIPE CARDS */
+  .pl-recipe{
+    background:var(--bg-panel);border:1px solid var(--line-strong);border-radius:14px;
+    padding:22px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .pl-recipe-title{font-family:'Fraunces',serif;font-size:21px;margin:0 0 6px 0;font-weight:600;}
+  .pl-recipe-desc{color:var(--chalk-dim);font-size:14px;margin:0 0 14px 0;line-height:1.5;}
+  .pl-macros{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;font-family:'IBM Plex Mono',monospace;}
+  .pl-macro{font-size:12px;}
+  .pl-macro b{display:block;font-size:17px;color:var(--mustard);}
+  .pl-recipe h4{font-family:'Fraunces',serif;font-size:15px;margin:14px 0 8px 0;color:var(--sage);font-weight:600;}
+  .pl-ing-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;}
+  .pl-ing-list li{font-size:13.5px;display:flex;gap:8px;align-items:baseline;}
+  .pl-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);flex-shrink:0;}
+  .pl-ing-list li.missing .pl-dot{background:var(--rust);}
+  .pl-ing-list li.missing{color:var(--chalk-dim);}
+  .pl-steps{padding-left:20px;margin:0;font-size:13.5px;line-height:1.7;}
+  .pl-steps li::marker{font-family:'IBM Plex Mono',monospace;color:var(--mustard);}
+
+  .pl-loading{display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--chalk-dim);padding:14px 0;}
+  .pl-spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--mustard);animation:pl-spin 0.8s linear infinite;}
+  @keyframes pl-spin{to{transform:rotate(360deg);}}
+
+  /* HISTORY */
+  .pl-history-item{
+    background:var(--bg-panel);border:1px solid var(--line-strong);border-radius:12px;
+    padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);
+  }
+  .pl-history-item summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .pl-history-item summary::-webkit-details-marker{display:none;}
+  .pl-history-title-row{display:flex;flex-direction:column;gap:3px;}
+  .pl-history-title{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;}
+  .pl-stars{display:inline-flex;gap:2px;}
+  .pl-star{
+    cursor:pointer;font-size:16px;color:var(--line-strong);background:none;border:none;padding:0;line-height:1;
+  }
+  .pl-star.filled{color:var(--mustard);}
+  .pl-history-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
+  .pl-history-remove{
+    background:none;border:none;color:var(--chalk-dim);cursor:pointer;font-size:13px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .pl-history-remove:hover{color:var(--rust);}
+
+  .pl-sr-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  /* TABS */
+  .pl-tabs{display:flex;gap:8px;padding:18px 0;border-bottom:2px dashed var(--line);flex-wrap:wrap;}
+  .pl-tab-btn{
+    display:flex;align-items:center;gap:8px;
+    background:transparent;border:1px solid var(--line-strong);border-radius:999px;
+    padding:9px 16px;font-family:'Work Sans',sans-serif;font-weight:600;font-size:13.5px;
+    color:var(--chalk-dim);cursor:pointer;
+  }
+  .pl-tab-btn svg{width:16px;height:16px;flex-shrink:0;}
+  .pl-tab-btn.active{background:var(--chalk);border-color:var(--chalk);color:#FFFFFF;}
+  .pl-tab-btn:hover:not(.active){border-color:var(--mustard);color:var(--chalk);}
+  .pl-tab-btn:focus-visible{outline:2px solid var(--mustard);outline-offset:2px;}
+</style>
+
+<div class="pl-root">
+  <div class="pl-wrap">
+
+    <div class="pl-hero">
+      <div class="pl-badge large" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M8 20 L32 20 L29 34 A3 3 0 01 26 36 H14 A3 3 0 01 11 34 Z" fill="var(--tan)"/><circle cx="16" cy="16" r="5" fill="var(--rust)"/><circle cx="24.5" cy="14" r="4.3" fill="var(--mustard)"/><ellipse cx="19.5" cy="9" rx="3" ry="5" fill="var(--sage)" transform="rotate(-15 19.5 9)"/></svg>
+      </div>
+      <div>
+        <p class="pl-eyebrow">the pantry ledger</p>
+        <h1 class="pl-title">What's in the kitchen?</h1>
+        <p class="pl-sub">Snap a photo, say it out loud, or type it in. Keep a running shelf of what's always on hand, then let's figure out what to cook.</p>
+      </div>
+    </div>
+
+    <div class="pl-tabs">
+      <button class="pl-tab-btn active" data-tab="kitchen">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11h16M4 11a8 8 0 0016 0M4 11l1.5-5h13L20 11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Kitchen
+      </button>
+      <button class="pl-tab-btn" data-tab="shelf">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="18" height="1.6" fill="currentColor"/><rect x="6" y="4" width="5" height="7" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="5" height="8" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+        Shelf
+      </button>
+      <button class="pl-tab-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1.5" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="13" x2="16" y2="13" stroke="currentColor" stroke-width="1.6"/></svg>
+        History
+      </button>
+    </div>
+
+    <div id="tabKitchen" class="pl-tabpanel">
+
+    <!-- ADD INGREDIENTS -->
+    <div class="pl-section">
+      <div class="pl-section-head">
+        <div class="pl-section-head-left">
+          <div class="pl-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M8 20 L32 20 L29 34 A3 3 0 01 26 36 H14 A3 3 0 01 11 34 Z" fill="var(--tan)"/><circle cx="16" cy="16" r="5" fill="var(--rust)"/><circle cx="24.5" cy="14" r="4.3" fill="var(--mustard)"/><ellipse cx="19.5" cy="9" rx="3" ry="5" fill="var(--sage)" transform="rotate(-15 19.5 9)"/></svg>
+          </div>
+          <h2 class="pl-h2">Today's ingredients</h2>
+        </div>
+      </div>
+      <div class="pl-addbar">
+        <div class="pl-input-wrap">
+          <input type="text" id="textAdd" class="pl-textinput" placeholder="Type ingredients, comma separated (e.g. zucchini, feta, mint)"/>
+          <div class="pl-typo-suggest" id="textAddSuggest" style="display:none;"></div>
+        </div>
+        <div class="pl-iconbtn-wrap">
+          <button class="pl-iconbtn" id="btnTextAdd" title="Add typed ingredients" aria-label="Add typed ingredients">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span>Text</span>
+        </div>
+        <div class="pl-iconbtn-wrap">
+          <button class="pl-iconbtn" id="btnPhoto" title="Add via photo — you can select multiple" aria-label="Add ingredients via photo">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-2h6l2 2h3v11a1 1 0 01-1 1H5a1 1 0 01-1-1V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <span>Photo</span>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" capture="environment" multiple class="pl-sr-hidden"/>
+        <div class="pl-iconbtn-wrap">
+          <button class="pl-iconbtn" id="btnMic" title="Add via voice note" aria-label="Add ingredients via voice">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <span>Voice</span>
+        </div>
+      </div>
+      <div class="pl-status" id="addStatus"></div>
+      <div class="pl-chips" id="stagedChips"><span class="pl-empty">Nothing staged yet — add something above.</span></div>
+      <div id="stapleBanner"></div>
+      <div style="margin-top:14px;">
+        <button class="pl-btn secondary" id="btnMoveToPantry" style="display:none;">Move all to pantry shelf →</button>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="pl-section">
+      <div class="pl-section-head">
+        <div class="pl-section-head-left">
+          <div class="pl-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#FFFFFF" stroke="var(--tan)" stroke-width="1.5"/><circle cx="20" cy="20" r="9" fill="none" stroke="var(--mustard)" stroke-width="2.2"/><circle cx="20" cy="20" r="2.2" fill="var(--rust)"/><path d="M20 20 L26 13" stroke="var(--sage)" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="pl-h2">What are we optimizing for?</h2>
+        </div>
+      </div>
+      <div class="pl-field" style="margin-bottom:14px;">
+        <label>Meal</label>
+        <div class="pl-tags" id="mealTags">
+          <button class="pl-tag single" data-meal="breakfast">breakfast</button>
+          <button class="pl-tag single" data-meal="lunch">lunch</button>
+          <button class="pl-tag single" data-meal="dinner">dinner</button>
+          <button class="pl-tag single" data-meal="snack">snack</button>
+          <button class="pl-tag single" data-meal="dessert">dessert</button>
+        </div>
+      </div>
+      <div class="pl-goalgrid">
+        <div class="pl-field">
+          <label for="calTarget">Calories per serving (optional)</label>
+          <input type="number" id="calTarget" placeholder="e.g. 500" min="0"/>
+        </div>
+        <div class="pl-field">
+          <label for="servings">Servings</label>
+          <input type="number" id="servings" placeholder="2" min="1" value="2"/>
+        </div>
+      </div>
+      <div class="pl-field" style="margin-bottom:14px;">
+        <label>Total time</label>
+        <div class="pl-tags" id="timeTags">
+          <button class="pl-tag single" data-time="under 30 min">under 30 min</button>
+          <button class="pl-tag single" data-time="30-45 min">30–45 min</button>
+          <button class="pl-tag single" data-time="45-60 min">45–60 min</button>
+          <button class="pl-tag single" data-time="1 hour+">1 hour+</button>
+        </div>
+      </div>
+      <div class="pl-field" style="margin-bottom:14px;">
+        <label>Focus on</label>
+        <div class="pl-tags" id="macroTags">
+          <button class="pl-tag" data-tag="high protein">high protein</button>
+          <button class="pl-tag" data-tag="low carb">low carb</button>
+          <button class="pl-tag" data-tag="high fiber">high fiber</button>
+          <button class="pl-tag" data-tag="low fat">low fat</button>
+          <button class="pl-tag" data-tag="quick (under 20 min)">quick (under 20 min)</button>
+          <button class="pl-tag" data-tag="comfort food">comfort food</button>
+        </div>
+      </div>
+      <div class="pl-field" style="margin-bottom:18px;">
+        <label for="cuisine">Cuisine or mood (optional)</label>
+        <input type="text" id="cuisine" placeholder="e.g. Lebanese, weeknight-easy, one-pot"/>
+      </div>
+      <button class="pl-btn" id="btnGenerate">Suggest recipes</button>
+      <div id="genLoading"></div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="pl-section" id="resultsSection" style="display:none;">
+      <div class="pl-section-head">
+        <div class="pl-section-head-left">
+          <div class="pl-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M6 20 Q20 32 34 20 L31 27 A10 6 0 01 9 27 Z" fill="var(--rust)"/><ellipse cx="20" cy="20" rx="14" ry="4" fill="var(--mustard)"/><path d="M15 12 Q13 8 16 5" stroke="var(--tan)" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M22 12 Q20 8 23 5" stroke="var(--tan)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="pl-h2">On the table</h2>
+        </div>
+      </div>
+      <div id="recipeResults"></div>
+    </div>
+
+    </div><!-- /tabKitchen -->
+
+    <div id="tabShelf" class="pl-tabpanel" style="display:none;">
+    <!-- PANTRY -->
+    <div class="pl-section">
+      <div class="pl-section-head">
+        <div class="pl-section-head-left">
+          <div class="pl-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="4" y="30" width="32" height="3" rx="1" fill="var(--tan)"/><rect x="9" y="14" width="9" height="16" rx="2" fill="#FFFFFF" stroke="var(--sage)" stroke-width="1.5"/><rect x="10.5" y="10" width="6" height="4" rx="1" fill="var(--sage)"/><rect x="22" y="10" width="9" height="20" rx="2" fill="#FFFFFF" stroke="var(--mustard)" stroke-width="1.5"/><rect x="23.5" y="6" width="6" height="4" rx="1" fill="var(--mustard)"/><circle cx="13.5" cy="20" r="1.3" fill="var(--mustard)"/><circle cx="13.5" cy="25" r="1.3" fill="var(--rust)"/><circle cx="26.5" cy="17" r="1.3" fill="var(--sage)"/><circle cx="26.5" cy="22" r="1.3" fill="var(--rust)"/></svg>
+          </div>
+          <h2 class="pl-h2">The shelf</h2>
+        </div>
+        <span class="pl-hint">always on hand</span>
+      </div>
+      <div class="pl-shelf-scroll" id="shelfScroll"></div>
+      <div class="pl-shelf-toolbar">
+        <button class="pl-manage-btn" id="btnQuickAdd" title="Quick add">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Add
+        </button>
+        <button class="pl-manage-btn" id="btnShelfPhoto" title="Add from photo — scans all ingredients in the picture">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-2h6l2 2h3v11a1 1 0 01-1 1H5a1 1 0 01-1-1V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+          Add from photo
+        </button>
+        <input type="file" id="shelfPhotoInput" accept="image/*" capture="environment" multiple class="pl-sr-hidden"/>
+        <button class="pl-manage-btn" id="btnManageShelf">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2"/><path d="M19.4 13a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V19a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H4a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H10a1.7 1.7 0 001-1.55V4a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V10a1.7 1.7 0 001.55 1H20a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z" stroke="currentColor" stroke-width="1.6"/></svg>
+          Manage shelf
+        </button>
+      </div>
+      <div class="pl-status" id="shelfPhotoStatus"></div>
+      <div class="pl-manage-panel" id="managePanel" style="display:none;">
+        <p class="pl-hint" style="margin:0 0 8px 0;">Suggestions — tap to add</p>
+        <div class="pl-chips" id="suggestionChips" style="margin-bottom:16px;"></div>
+        <p class="pl-hint" style="margin:0 0 8px 0;">Or add your own</p>
+        <div class="pl-addbar">
+          <div class="pl-input-wrap">
+            <input type="text" id="shelfAddInput" class="pl-textinput" placeholder="e.g. soy sauce"/>
+            <div class="pl-typo-suggest" id="shelfAddSuggest" style="display:none;"></div>
+          </div>
+          <button class="pl-iconbtn" id="btnShelfAdd" title="Add to shelf" aria-label="Add to shelf">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="pl-hint" style="margin:16px 0 8px 0;">Currently on the shelf</p>
+        <div id="manageRows"></div>
+      </div>
+    </div>
+    </div><!-- /tabShelf -->
+
+    <div id="tabHistory" class="pl-tabpanel" style="display:none;">
+    <!-- HISTORY -->
+    <div class="pl-section">
+      <div class="pl-section-head">
+        <div class="pl-section-head-left">
+          <div class="pl-badge" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="28" rx="2" fill="#FFFFFF" stroke="var(--tan)" stroke-width="1.5"/><rect x="8" y="6" width="6" height="28" fill="var(--sage)" opacity="0.3"/><line x1="18" y1="14" x2="28" y2="14" stroke="var(--tan)" stroke-width="1.6" stroke-linecap="round"/><line x1="18" y1="19" x2="28" y2="19" stroke="var(--tan)" stroke-width="1.6" stroke-linecap="round"/><line x1="18" y1="24" x2="24" y2="24" stroke="var(--tan)" stroke-width="1.6" stroke-linecap="round"/><path d="M26 4 L26 12 L29 9.5 L32 12 L32 4 Z" fill="var(--rust)"/></svg>
+          </div>
+          <h2 class="pl-h2">Recipe history</h2>
+        </div>
+        <span class="pl-hint">saved automatically</span>
+      </div>
+      <div id="historyList"></div>
+    </div>
+    </div><!-- /tabHistory -->
+
+  </div>
+</div>
+
+<style>
+  .pl-apikey-banner{
+    background:var(--bg-panel-2);border-bottom:2px dashed var(--line);padding:12px 24px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+  }
+  .pl-apikey-banner label{color:var(--chalk-dim);white-space:nowrap;}
+  .pl-apikey-banner input{
+    flex:1;min-width:220px;background:var(--bg-panel);border:1px solid var(--line-strong);
+    color:var(--chalk);padding:8px 12px;border-radius:var(--radius);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+  }
+  .pl-apikey-banner input:focus{outline:2px solid var(--mustard);outline-offset:1px;}
+  .pl-apikey-banner .pl-btn{padding:8px 14px;font-size:12.5px;}
+  .pl-apikey-note{font-size:11px;color:var(--chalk-dim);width:100%;}
+  .pl-apikey-ok{color:var(--sage);font-size:12px;}
+</style>
+
+<div class="pl-apikey-banner" id="apikeyBanner">
+  <label for="apikeyInput">Anthropic API key</label>
+  <input type="password" id="apikeyInput" placeholder="sk-ant-…" autocomplete="off"/>
+  <button class="pl-btn" id="btnSaveKey">Save</button>
+  <span class="pl-apikey-ok" id="apikeyOk" style="display:none;">✓ Key saved</span>
+  <p class="pl-apikey-note">Your key is stored only in your browser (localStorage) and never sent anywhere except directly to api.anthropic.com.</p>
+</div>
+
+<script>
+// localStorage storage polyfill
+window.storage = {
+  get: (key) => Promise.resolve(localStorage.getItem(key) != null ? { value: localStorage.getItem(key) } : null),
+  set: (key, value) => { localStorage.setItem(key, value); return Promise.resolve(); }
+};
+
+// API key management
+(function(){
+  const keyInput = document.getElementById('apikeyInput');
+  const keyOk = document.getElementById('apikeyOk');
+  const saved = localStorage.getItem('anthropic-api-key');
+  if(saved){ keyInput.value = saved; keyOk.style.display = 'inline'; }
+  document.getElementById('btnSaveKey').addEventListener('click', () => {
+    const k = keyInput.value.trim();
+    if(k){ localStorage.setItem('anthropic-api-key', k); keyOk.style.display = 'inline'; }
+  });
+})();
+
+window.getApiKey = () => localStorage.getItem('anthropic-api-key') || '';
+
+(function(){
+  const CATEGORY_ORDER = ["Spices & seasonings","Oils, sauces & condiments","Grains, baking & canned","Fridge & dairy","Produce","Other"];
+
+  const DEFAULT_PANTRY = [
+    {name:"Salt", category:"Spices & seasonings"},
+    {name:"Black pepper", category:"Spices & seasonings"},
+    {name:"Olive oil", category:"Oils, sauces & condiments"},
+    {name:"Garlic", category:"Produce"},
+    {name:"Onion", category:"Produce"},
+    {name:"Flour", category:"Grains, baking & canned"},
+    {name:"Sugar", category:"Grains, baking & canned"},
+    {name:"Butter", category:"Fridge & dairy"},
+    {name:"Eggs", category:"Fridge & dairy"},
+    {name:"Rice", category:"Grains, baking & canned"},
+    {name:"Pasta", category:"Grains, baking & canned"}
+  ];
+
+  const CATEGORY_SUGGESTIONS = {
+    "Spices & seasonings": ["Cumin","Paprika","Cinnamon","Oregano","Thyme","Rosemary","Turmeric","Nutmeg","Chili flakes","Curry powder","Bay leaves","Dill","Garlic powder"],
+    "Oils, sauces & condiments": ["Soy sauce","Vinegar","Honey","Ketchup","Mustard","Mayonnaise","Sesame oil","Hot sauce","Tahini","Worcestershire sauce","Maple syrup"],
+    "Grains, baking & canned": ["Baking powder","Baking soda","Breadcrumbs","Canned tomatoes","Vegetable broth","Chicken broth","Lentils","Quinoa","Rolled oats","Cornstarch","Chickpeas"],
+    "Fridge & dairy": ["Milk","Cheddar cheese","Yogurt","Heavy cream","Parmesan","Sour cream"],
+    "Produce": ["Lemon","Lime","Ginger","Potatoes","Carrots","Spinach","Fresh basil","Cilantro"],
+    "Other": ["Peanut butter","Coconut milk"]
+  };
+
+  const MASTER_VOCAB = Array.from(new Set([
+    ...DEFAULT_PANTRY.map(p => p.name),
+    ...Object.values(CATEGORY_SUGGESTIONS).flat(),
+    "Chicken","Beef","Pork","Shrimp","Salmon","Tofu","Tomato","Potato","Carrot","Broccoli","Mushroom",
+    "Spinach","Cucumber","Bell pepper","Zucchini","Eggplant","Avocado","Apple","Banana","Strawberry",
+    "Blueberry","Almond","Walnut","Basil","Cilantro","Parsley","Black beans","Onion","Garlic",
+    "Mozzarella","Feta","Cream cheese","Chives","Scallion","Celery","Kale","Cauliflower"
+  ]));
+
+  const CATEGORY_KEYWORDS = [
+    { category: "Spices & seasonings", words: ["salt","pepper","cumin","paprika","cinnamon","oregano","chili","chilli","seasoning","spice","basil","thyme","rosemary","turmeric","nutmeg","clove","bay leaf","curry","vanilla","garlic powder","onion powder","dill","parsley"] },
+    { category: "Oils, sauces & condiments", words: ["oil","vinegar","soy sauce","ketchup","mustard","mayonnaise","honey","syrup","sauce","paste","dressing","tahini"] },
+    { category: "Grains, baking & canned", words: ["flour","sugar","rice","pasta","noodle","baking powder","baking soda","breadcrumb","canned","broth","stock","lentil","bean","oat","quinoa","cornstarch","yeast"] },
+    { category: "Fridge & dairy", words: ["milk","cheese","yogurt","yoghurt","butter","egg","cream"] },
+    { category: "Produce", words: ["onion","garlic","lemon","lime","ginger","tomato","potato","carrot","pepper bell","cucumber","zucchini","spinach","lettuce","herb","apple","banana","avocado"] }
+  ];
+
+  function categorizeItem(name){
+    const n = name.toLowerCase();
+    for(const group of CATEGORY_KEYWORDS){
+      if(group.words.some(w => n.includes(w))) return group.category;
+    }
+    return "Other";
+  }
+
+  function isLikelyStaple(name){
+    const cat = categorizeItem(name);
+    return cat === "Spices & seasonings" || cat === "Oils, sauces & condiments" || cat === "Grains, baking & canned";
+  }
+
+  let pantry = [];
+  let staged = [];
+  let recipeHistory = [];
+  let stapleQueue = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  const SAMPLE_HISTORY_ENTRY = {
+    id: 'sample-1',
+    title: 'Lemon Herb Chicken with Roasted Vegetables',
+    description: 'A bright, protein-forward dinner that comes together on one sheet pan.',
+    meal_type: 'Dinner',
+    total_time_minutes: 40,
+    calories_per_serving: 520,
+    protein_g: 42,
+    carbs_g: 28,
+    fat_g: 24,
+    ingredients: [
+      { name: 'chicken breast', amount: '2', have: true },
+      { name: 'olive oil', amount: '2 tbsp', have: true },
+      { name: 'lemon', amount: '1', have: true },
+      { name: 'garlic', amount: '3 cloves', have: true },
+      { name: 'zucchini', amount: '1', have: false },
+      { name: 'carrots', amount: '2', have: false }
+    ],
+    steps: [
+      'Preheat oven to 425°F (220°C).',
+      'Toss vegetables with olive oil, salt, and pepper on a sheet pan.',
+      'Season chicken with garlic, lemon zest, salt, and pepper.',
+      'Roast chicken and vegetables together for 25–30 minutes until cooked through.',
+      'Squeeze fresh lemon juice over everything before serving.'
+    ],
+    rating: 4,
+    savedAt: new Date().toISOString()
+  };
+
+  async function loadState(){
+    try{
+      const p = await window.storage.get('pantry-items');
+      const parsed = p ? JSON.parse(p.value) : DEFAULT_PANTRY.slice();
+      pantry = parsed.map(item => typeof item === 'string' ? { name: item, category: categorizeItem(item) } : item);
+    }catch(e){ pantry = DEFAULT_PANTRY.slice(); }
+
+    let seededSample = false;
+    try{
+      const h = await window.storage.get('recipe-history');
+      recipeHistory = h ? JSON.parse(h.value) : [SAMPLE_HISTORY_ENTRY];
+      if(!h) seededSample = true;
+    }catch(e){ recipeHistory = [SAMPLE_HISTORY_ENTRY]; seededSample = true; }
+    if(seededSample) saveHistory();
+
+    renderPantry();
+    renderHistory();
+  }
+
+  async function savePantry(){
+    try{ await window.storage.set('pantry-items', JSON.stringify(pantry)); }
+    catch(e){ console.error('save failed', e); }
+  }
+
+  async function saveHistory(){
+    try{ await window.storage.set('recipe-history', JSON.stringify(recipeHistory)); }
+    catch(e){ console.error('save failed', e); }
+  }
+
+  function pantryNames(){ return pantry.map(p => p.name); }
+
+  function renderPantry(){
+    renderShelfList();
+    renderManageRows();
+    renderSuggestions();
+  }
+
+  function renderSuggestions(){
+    const el = $('suggestionChips');
+    if(!el) return;
+    el.innerHTML = '';
+    const names = pantryNames();
+    let anyShown = false;
+    CATEGORY_ORDER.forEach(cat => {
+      const available = (CATEGORY_SUGGESTIONS[cat] || []).filter(s => !names.includes(s)).slice(0, 6);
+      if(available.length === 0) return;
+      anyShown = true;
+      const heading = document.createElement('p');
+      heading.className = 'pl-hint';
+      heading.style.cssText = 'margin:10px 0 6px 0;width:100%;';
+      heading.textContent = cat;
+      el.appendChild(heading);
+      const row = document.createElement('div');
+      row.className = 'pl-chips';
+      row.style.width = '100%';
+      available.forEach(item => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'pl-chip suggestion';
+        chip.innerHTML = `<span class="pl-plus">+</span> ${escapeHtml(item)}`;
+        chip.onclick = () => { pantry.push({ name: item, category: cat }); savePantry(); renderPantry(); };
+        row.appendChild(chip);
+      });
+      el.appendChild(row);
+    });
+    if(!anyShown){
+      el.innerHTML = '<span class="pl-empty">You\'ve added all our suggestions — nice shelf.</span>';
+    }
+  }
+
+  function renderShelfList(){
+    const el = $('shelfScroll');
+    el.innerHTML = '';
+    if(pantry.length === 0){
+      el.innerHTML = '<p class="pl-empty" style="padding:12px 2px;">Shelf is empty — tap "Add" below to get started.</p>';
+      return;
+    }
+    CATEGORY_ORDER.forEach(cat => {
+      const items = pantry.filter(p => p.category === cat);
+      if(items.length === 0) return;
+      const heading = document.createElement('p');
+      heading.className = 'pl-cat-heading';
+      heading.textContent = cat;
+      el.appendChild(heading);
+
+      const ul = document.createElement('ul');
+      ul.className = 'pl-shelf-list';
+      items.forEach(item => {
+        const li = document.createElement('li');
+        const cbId = `shelf-cb-${cat.replace(/\W+/g,'')}-${item.name.replace(/\W+/g,'')}`;
+        li.innerHTML = `<label for="${cbId}"><input type="checkbox" id="${cbId}" checked>${escapeHtml(item.name)}</label>`;
+        li.querySelector('input').addEventListener('change', (e) => {
+          if(!e.target.checked){
+            const idx = pantry.findIndex(p => p.name === item.name && p.category === item.category);
+            if(idx > -1) pantry.splice(idx, 1);
+            savePantry();
+            renderPantry();
+          }
+        });
+        ul.appendChild(li);
+      });
+      ul.appendChild(buildCategoryAddTile(cat));
+      el.appendChild(ul);
+    });
+  }
+
+  function buildCategoryAddTile(category){
+    const li = document.createElement('li');
+    li.className = 'pl-shelf-add-tile';
+    li.innerHTML = `<button type="button" class="pl-add-inline"><span class="pl-plus">+</span> Add</button>`;
+    const activate = () => {
+      const names = pantryNames();
+      const suggestions = (CATEGORY_SUGGESTIONS[category] || []).filter(s => !names.includes(s)).slice(0, 6);
+      const suggestHtml = suggestions.length
+        ? `<div class="pl-chips" style="margin-bottom:8px;">${suggestions.map(s =>
+            `<button type="button" class="pl-chip suggestion catSuggest" data-s="${escapeHtml(s)}"><span class="pl-plus">+</span> ${escapeHtml(s)}</button>`
+          ).join('')}</div>`
+        : '';
+      li.innerHTML = `${suggestHtml}<div class="pl-input-wrap"><input type="text" class="pl-shelf-inline-input" placeholder="e.g. thyme"><div class="pl-typo-suggest" style="display:none;"></div></div>`;
+      const input = li.querySelector('input');
+      const dropdown = li.querySelector('.pl-typo-suggest');
+      input.focus();
+      let committed = false;
+      const commit = (forcedName) => {
+        if(committed) return;
+        committed = true;
+        const name = forcedName || titleCase(input.value.trim());
+        if(name && !pantryNames().includes(name)){
+          pantry.push({ name, category });
+          savePantry();
+          renderPantry();
+        } else {
+          renderPantry();
+        }
+      };
+      li.querySelectorAll('.catSuggest').forEach(btn => {
+        btn.addEventListener('click', () => commit(btn.dataset.s));
+      });
+      input.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter'){ e.preventDefault(); commit(); }
+        if(e.key === 'Escape'){ committed = true; renderPantry(); }
+      });
+      input.addEventListener('blur', () => { setTimeout(commit, 150); });
+      attachTypoSuggestions(input, dropdown, () => input.value, (s) => { input.value = s; input.focus(); });
+    };
+    li.querySelector('button').addEventListener('click', activate);
+    return li;
+  }
+
+  function renderManageRows(){
+    const el = $('manageRows');
+    el.innerHTML = '';
+    if(pantry.length === 0){
+      el.innerHTML = '<p class="pl-empty" style="margin:4px 2px;">No staples yet — add one above.</p>';
+      return;
+    }
+    pantry.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'pl-manage-row';
+      row.innerHTML = `<span class="name">${escapeHtml(item.name)}<small>${escapeHtml(item.category)}</small></span><button aria-label="Remove ${escapeHtml(item.name)} from shelf">&times;</button>`;
+      row.querySelector('button').onclick = () => { pantry.splice(i,1); savePantry(); renderPantry(); };
+      el.appendChild(row);
+    });
+  }
+
+  function openManagePanel(){
+    const panel = $('managePanel');
+    panel.style.display = 'block';
+    $('btnManageShelf').innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Close';
+    $('shelfAddInput').focus();
+  }
+
+  $('btnQuickAdd').addEventListener('click', () => {
+    const panel = $('managePanel');
+    if(panel.style.display === 'none'){ openManagePanel(); }
+    else { $('shelfAddInput').focus(); }
+  });
+
+  $('btnManageShelf').addEventListener('click', () => {
+    const panel = $('managePanel');
+    const open = panel.style.display !== 'none';
+    panel.style.display = open ? 'none' : 'block';
+    $('btnManageShelf').innerHTML = open
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2"/></svg> Manage shelf'
+      : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Close';
+  });
+
+  function addToShelf(){
+    const input = $('shelfAddInput');
+    if(!input.value.trim()) return;
+    const name = titleCase(input.value.trim());
+    if(!pantryNames().includes(name)) pantry.push({ name, category: categorizeItem(name) });
+    input.value = '';
+    savePantry();
+    renderPantry();
+  }
+  $('btnShelfAdd').addEventListener('click', addToShelf);
+  $('shelfAddInput').addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); addToShelf(); } });
+  attachTypoSuggestions(
+    $('shelfAddInput'), $('shelfAddSuggest'),
+    () => $('shelfAddInput').value,
+    (s) => { $('shelfAddInput').value = s; $('shelfAddInput').focus(); }
+  );
+
+  function renderStaged(){
+    const el = $('stagedChips');
+    el.innerHTML = '';
+    if(staged.length === 0){
+      el.innerHTML = '<span class="pl-empty">Nothing staged yet — add something above.</span>';
+      $('btnMoveToPantry').style.display = 'none';
+      return;
+    }
+    $('btnMoveToPantry').style.display = 'inline-block';
+    staged.forEach((item, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'pl-chip staged';
+      chip.innerHTML = `${escapeHtml(item)}
+        <button class="moveOne" title="Move to shelf" aria-label="Move ${escapeHtml(item)} to shelf">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="removeOne" aria-label="Remove ${escapeHtml(item)}">&times;</button>`;
+      chip.querySelector('.moveOne').onclick = () => {
+        const name = staged[i];
+        if(!pantryNames().includes(name)) pantry.push({ name, category: categorizeItem(name) });
+        staged.splice(i, 1);
+        savePantry();
+        renderPantry();
+        renderStaged();
+      };
+      chip.querySelector('.removeOne').onclick = () => { staged.splice(i,1); renderStaged(); };
+      el.appendChild(chip);
+    });
+  }
+
+  function renderStapleBanner(){
+    const el = $('stapleBanner');
+    if(stapleQueue.length === 0){ el.innerHTML = ''; return; }
+    const rows = stapleQueue.map(name => `
+      <div class="pl-staple-row" data-name="${escapeHtml(name)}">
+        <span>${escapeHtml(name)}</span>
+        <span class="actions">
+          <button class="pl-btn small addStaple">Add to shelf</button>
+          <button class="pl-btn small secondary dismissStaple">Dismiss</button>
+        </span>
+      </div>`).join('');
+    el.innerHTML = `<div class="pl-staple-banner"><p>These look like pantry staples — keep them on the shelf?</p>${rows}</div>`;
+    el.querySelectorAll('.addStaple').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = e.target.closest('.pl-staple-row').dataset.name;
+        if(!pantryNames().includes(name)) pantry.push({ name, category: categorizeItem(name) });
+        savePantry();
+        renderPantry();
+        stapleQueue = stapleQueue.filter(n => n !== name);
+        renderStapleBanner();
+      });
+    });
+    el.querySelectorAll('.dismissStaple').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = e.target.closest('.pl-staple-row').dataset.name;
+        stapleQueue = stapleQueue.filter(n => n !== name);
+        renderStapleBanner();
+      });
+    });
+  }
+
+  function titleCase(s){ return s.replace(/\w\S*/g, t => t.charAt(0).toUpperCase()+t.slice(1).toLowerCase()); }
+  function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+  // ---- TYPO SUGGESTIONS (not autocorrect — user must pick) ----
+  function levenshtein(a, b){
+    const m = a.length, n = b.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for(let i = 0; i <= m; i++) dp[i][0] = i;
+    for(let j = 0; j <= n; j++) dp[0][j] = j;
+    for(let i = 1; i <= m; i++){
+      for(let j = 1; j <= n; j++){
+        dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
+      }
+    }
+    return dp[m][n];
+  }
+
+  function getTypoSuggestions(query){
+    const q = query.trim().toLowerCase();
+    if(q.length < 3) return [];
+    if(MASTER_VOCAB.some(w => w.toLowerCase() === q)) return [];
+    const maxDist = q.length <= 4 ? 1 : 2;
+    const scored = MASTER_VOCAB
+      .map(w => ({ w, d: levenshtein(q, w.toLowerCase()) }))
+      .filter(x => x.d > 0 && x.d <= maxDist)
+      .sort((a, b) => a.d - b.d);
+    const seen = new Set();
+    const out = [];
+    for(const s of scored){
+      if(!seen.has(s.w)){ seen.add(s.w); out.push(s.w); }
+      if(out.length >= 3) break;
+    }
+    return out;
+  }
+
+  function attachTypoSuggestions(inputEl, dropdownEl, getQuery, applySelection){
+    inputEl.addEventListener('input', () => {
+      const suggestions = getTypoSuggestions(getQuery());
+      if(suggestions.length === 0){ dropdownEl.style.display = 'none'; dropdownEl.innerHTML = ''; return; }
+      dropdownEl.style.display = 'flex';
+      dropdownEl.innerHTML = '<span class="label">Did you mean</span>' +
+        suggestions.map(s => `<button type="button" data-s="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
+      dropdownEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          applySelection(btn.dataset.s);
+          dropdownEl.style.display = 'none';
+          dropdownEl.innerHTML = '';
+        });
+      });
+    });
+    inputEl.addEventListener('blur', () => { setTimeout(() => { dropdownEl.style.display = 'none'; }, 150); });
+  }
+
+  function setStatus(msg, isErr){
+    const el = $('addStatus');
+    el.textContent = msg || '';
+    el.className = 'pl-status' + (isErr ? ' err' : '');
+  }
+
+  function addStagedItems(items){
+    const names = pantryNames();
+    items.forEach(raw => {
+      const clean = titleCase(raw.trim());
+      if(!clean) return;
+      if(!staged.includes(clean)) staged.push(clean);
+      if(isLikelyStaple(clean) && !names.includes(clean) && !stapleQueue.includes(clean)){
+        stapleQueue.push(clean);
+      }
+    });
+    renderStaged();
+    renderStapleBanner();
+  }
+
+  // ---- TEXT ADD ----
+  $('btnTextAdd').addEventListener('click', () => {
+    const val = $('textAdd').value;
+    if(!val.trim()) return;
+    addStagedItems(val.split(','));
+    $('textAdd').value = '';
+    setStatus('Added from text.');
+  });
+  $('textAdd').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); $('btnTextAdd').click(); }});
+  attachTypoSuggestions(
+    $('textAdd'), $('textAddSuggest'),
+    () => { const parts = $('textAdd').value.split(','); return parts[parts.length - 1]; },
+    (s) => {
+      const input = $('textAdd');
+      const parts = input.value.split(',');
+      parts[parts.length - 1] = ' ' + s;
+      input.value = parts.join(',').replace(/^,\s*/, '').replace(/,\s*/g, ', ').trim();
+      input.focus();
+    }
+  );
+
+  // ---- MOVE STAGED TO PANTRY ----
+  $('btnMoveToPantry').addEventListener('click', () => {
+    const names = pantryNames();
+    staged.forEach(i => { if(!names.includes(i)) pantry.push({ name: i, category: categorizeItem(i) }); });
+    staged = [];
+    savePantry();
+    renderPantry();
+    renderStaged();
+    setStatus('Moved to the shelf.');
+  });
+
+  // ---- PHOTO ADD ----
+  $('btnPhoto').addEventListener('click', () => $('photoInput').click());
+  $('photoInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if(files.length === 0) return;
+    setStatus(files.length > 1 ? `Looking at ${files.length} photos…` : 'Looking at the photo…');
+    try{
+      const images = await Promise.all(files.map(async f => ({
+        base64: await fileToBase64(f),
+        mediaType: f.type || 'image/jpeg'
+      })));
+      const result = await extractIngredientsFromImages(images);
+      if(result.ingredients.length === 0){
+        setStatus('Could not identify ingredients — try a clearer photo, or type them in.', true);
+      } else {
+        addStagedItems(result.ingredients);
+        setStatus(result.description ? result.description : `Found: ${result.ingredients.join(', ')}`);
+      }
+    }catch(err){
+      console.error(err);
+      setStatus('Something went wrong reading that photo.', true);
+    }
+    e.target.value = '';
+  });
+
+  function fileToBase64(file){
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result.split(',')[1]);
+      r.onerror = () => rej(new Error('read failed'));
+      r.readAsDataURL(file);
+    });
+  }
+
+  function setShelfPhotoStatus(msg, isErr){
+    const el = $('shelfPhotoStatus');
+    el.textContent = msg || '';
+    el.className = 'pl-status' + (isErr ? ' err' : '');
+  }
+
+  // ---- SHELF: ADD FROM PHOTO (bulk, categorized) ----
+  $('btnShelfPhoto').addEventListener('click', () => $('shelfPhotoInput').click());
+  $('shelfPhotoInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if(files.length === 0) return;
+    setShelfPhotoStatus(files.length > 1 ? `Scanning ${files.length} photos…` : 'Scanning the photo…');
+    try{
+      const images = await Promise.all(files.map(async f => ({
+        base64: await fileToBase64(f),
+        mediaType: f.type || 'image/jpeg'
+      })));
+      const result = await extractIngredientsFromImages(images);
+      if(result.ingredients.length === 0){
+        setShelfPhotoStatus('Could not identify ingredients — try a clearer photo, or add them manually.', true);
+      } else {
+        const names = pantryNames();
+        const added = [];
+        result.ingredients.forEach(raw => {
+          const name = titleCase(raw.trim());
+          if(name && !names.includes(name) && !added.includes(name)){
+            pantry.push({ name, category: categorizeItem(name) });
+            added.push(name);
+          }
+        });
+        savePantry();
+        renderPantry();
+        setShelfPhotoStatus(added.length
+          ? `Added to the shelf, sorted by category: ${added.join(', ')}`
+          : 'Found ingredients, but they were already on the shelf.');
+      }
+    }catch(err){
+      console.error(err);
+      setShelfPhotoStatus('Something went wrong reading that photo.', true);
+    }
+    e.target.value = '';
+  });
+
+  async function extractIngredientsFromImages(images){
+    const content = images.map(img => ({
+      type: "image", source: { type: "base64", media_type: img.mediaType, data: img.base64 }
+    }));
+    content.push({
+      type: "text",
+      text: `Look at ${images.length > 1 ? 'these photos' : 'this photo'} of food/ingredients. Respond with ONLY valid JSON, no preamble, no markdown fences, in this exact shape: {"description":"one short friendly sentence describing what you see","ingredients":["short lowercase ingredient names"]}. If nothing food-related is visible, use an empty ingredients array.`
+    });
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "x-api-key": window.getApiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content }]
+      })
+    });
+    const data = await response.json();
+    const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    try{
+      const clean = text.replace(/```json|```/g, '').trim();
+      const match = clean.match(/\{[\s\S]*\}/);
+      const parsed = JSON.parse(match ? match[0] : clean);
+      return {
+        description: typeof parsed.description === 'string' ? parsed.description : '',
+        ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients.filter(x => typeof x === 'string') : []
+      };
+    }catch(e){ return { description: '', ingredients: [] }; }
+  }
+
+  // ---- VOICE ADD ----
+  let recognizing = false;
+  let recognition = null;
+  let voiceBuffer = '';
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  $('btnMic').addEventListener('click', () => {
+    if(!SpeechRec){
+      setStatus('Voice input needs Chrome or Edge — try typing instead.', true);
+      return;
+    }
+    if(recognizing){ recognition.stop(); return; }
+    voiceBuffer = '';
+    recognition = new SpeechRec();
+    recognition.lang = 'en-US';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => { recognizing = true; $('btnMic').classList.add('recording'); setStatus("Listening… tap the mic again when you're done."); };
+    recognition.onerror = (e) => { setStatus('Voice capture failed: ' + e.error, true); };
+    recognition.onresult = (event) => {
+      let interim = '';
+      for(let i = event.resultIndex; i < event.results.length; i++){
+        const transcript = event.results[i][0].transcript;
+        if(event.results[i].isFinal){ voiceBuffer += transcript + ' '; }
+        else { interim += transcript; }
+      }
+      setStatus('Heard: "' + (voiceBuffer + interim).trim() + '"');
+    };
+    recognition.onend = async () => {
+      recognizing = false;
+      $('btnMic').classList.remove('recording');
+      const spoken = voiceBuffer.trim();
+      if(!spoken){ setStatus("Didn't catch anything — try again?", true); return; }
+      setStatus('Parsing: "' + spoken + '"…');
+      try{
+        const items = await extractIngredientsFromText(spoken);
+        if(items.length === 0){
+          setStatus("Didn't catch any ingredients in that — try again?", true);
+        } else {
+          addStagedItems(items);
+          setStatus(`Added: ${items.join(', ')}`);
+        }
+      }catch(err){
+        console.error(err);
+        setStatus('Could not process that voice note.', true);
+      }
+    };
+    recognition.start();
+  });
+
+  async function extractIngredientsFromText(text){
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "x-api-key": window.getApiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{
+          role: "user",
+          content: `Extract the distinct food ingredients mentioned in this spoken text: "${text}". Respond with ONLY a JSON array of short lowercase ingredient names, nothing else. If none, respond with [].`
+        }]
+      })
+    });
+    const data = await response.json();
+    const out = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    return parseJsonArraySafe(out);
+  }
+
+  function parseJsonArraySafe(text){
+    try{
+      const clean = text.replace(/```json|```/g, '').trim();
+      const match = clean.match(/\[[\s\S]*\]/);
+      const parsed = JSON.parse(match ? match[0] : clean);
+      return Array.isArray(parsed) ? parsed.filter(x => typeof x === 'string') : [];
+    }catch(e){ return []; }
+  }
+
+  // ---- GOALS ----
+  const activeTags = new Set();
+  document.querySelectorAll('#macroTags .pl-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag;
+      if(activeTags.has(tag)){ activeTags.delete(tag); btn.classList.remove('on'); }
+      else { activeTags.add(tag); btn.classList.add('on'); }
+    });
+  });
+
+  let selectedMeal = '';
+  document.querySelectorAll('#mealTags .pl-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const meal = btn.dataset.meal;
+      const wasOn = btn.classList.contains('on');
+      document.querySelectorAll('#mealTags .pl-tag').forEach(b => b.classList.remove('on'));
+      if(wasOn){ selectedMeal = ''; }
+      else { selectedMeal = meal; btn.classList.add('on'); }
+    });
+  });
+
+  let selectedTime = '';
+  document.querySelectorAll('#timeTags .pl-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const time = btn.dataset.time;
+      const wasOn = btn.classList.contains('on');
+      document.querySelectorAll('#timeTags .pl-tag').forEach(b => b.classList.remove('on'));
+      if(wasOn){ selectedTime = ''; }
+      else { selectedTime = time; btn.classList.add('on'); }
+    });
+  });
+
+  // ---- GENERATE RECIPES ----
+  $('btnGenerate').addEventListener('click', async () => {
+    const allIngredients = Array.from(new Set([...pantryNames(), ...staged]));
+    if(allIngredients.length === 0){
+      setGenStatus('Add a few ingredients or pantry staples first.', true);
+      return;
+    }
+    $('btnGenerate').disabled = true;
+    $('genLoading').innerHTML = '<div class="pl-loading"><div class="pl-spin"></div>Thinking up something good…</div>';
+    $('resultsSection').style.display = 'none';
+
+    const cal = $('calTarget').value;
+    const servings = $('servings').value || '2';
+    const cuisine = $('cuisine').value.trim();
+    const focus = Array.from(activeTags);
+
+    const prompt = `You are a home cooking assistant. Available ingredients (pantry + on-hand today): ${allIngredients.join(', ')}.
+Servings: ${servings}.
+${selectedMeal ? `Meal: ${selectedMeal}.` : ''}
+${cal ? `Target roughly ${cal} calories per serving.` : ''}
+${focus.length ? `Nutritional/style focus: ${focus.join(', ')}.` : ''}
+${cuisine ? `Cuisine or mood: ${cuisine}.` : ''}
+${selectedTime ? `Total time (prep + cook) should fall in this range: ${selectedTime}.` : ''}
+Suggest 2 recipes that draw from the available ingredients — you do not need to use all of them, just pick what makes sense for each dish (small common additions like water, oil, or spices are fine even if not listed). Respond with ONLY valid JSON, no preamble, no markdown fences, in this exact shape:
+{"recipes":[{"title":"","description":"","meal_type":"","total_time_minutes":0,"calories_per_serving":0,"protein_g":0,"carbs_g":0,"fat_g":0,"ingredients":[{"name":"","amount":"","have":true}],"steps":[""]}]}
+Keep descriptions to one sentence, steps to 4-6 short items, ingredient list realistic for the dish. Mark "have":false only for ingredients not in the available list. total_time_minutes should be a single realistic number (not a range).`;
+
+    try{
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "x-api-key": window.getApiKey(), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
+      const data = await response.json();
+      const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+      const clean = text.replace(/```json|```/g, '').trim();
+      const match = clean.match(/\{[\s\S]*\}/);
+      const parsed = JSON.parse(match ? match[0] : clean);
+      const recipes = parsed.recipes || [];
+      renderRecipes(recipes);
+      saveToHistory(recipes);
+      setGenStatus('');
+    }catch(err){
+      console.error(err);
+      setGenStatus('Could not generate recipes just now — try again.', true);
+    }
+    $('btnGenerate').disabled = false;
+    $('genLoading').innerHTML = '';
+  });
+
+  function setGenStatus(msg, isErr){
+    $('genLoading').innerHTML = msg ? `<div class="pl-status${isErr?' err':''}">${escapeHtml(msg)}</div>` : '';
+  }
+
+  function buildMetaBits(r){
+    const bits = [];
+    if(r.meal_type) bits.push(titleCase(String(r.meal_type)));
+    if(r.total_time_minutes) bits.push(`${r.total_time_minutes} min total`);
+    return bits;
+  }
+
+  function renderRecipes(recipes){
+    const el = $('recipeResults');
+    el.innerHTML = '';
+    if(recipes.length === 0){
+      el.innerHTML = '<p class="pl-empty">No recipes came back — try adjusting your goals.</p>';
+    }
+    recipes.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'pl-recipe';
+      const ingHtml = (r.ingredients || []).map(i =>
+        `<li class="${i.have ? '' : 'missing'}"><span class="pl-dot"></span>${escapeHtml(i.amount || '')} ${escapeHtml(i.name || '')}${i.have ? '' : ' — need to get'}</li>`
+      ).join('');
+      const stepsHtml = (r.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      const metaBits = buildMetaBits(r);
+      const metaHtml = metaBits.length
+        ? `<p class="pl-hint" style="margin:-2px 0 12px 0;">${metaBits.map(escapeHtml).join(' · ')}</p>`
+        : '';
+      card.innerHTML = `
+        <h3 class="pl-recipe-title">${escapeHtml(r.title || 'Untitled')}</h3>
+        ${metaHtml}
+        <p class="pl-recipe-desc">${escapeHtml(r.description || '')}</p>
+        <div class="pl-macros">
+          <div class="pl-macro"><b>${r.calories_per_serving ?? '—'}</b>kcal / serving</div>
+          <div class="pl-macro"><b>${r.protein_g ?? '—'}g</b>protein</div>
+          <div class="pl-macro"><b>${r.carbs_g ?? '—'}g</b>carbs</div>
+          <div class="pl-macro"><b>${r.fat_g ?? '—'}g</b>fat</div>
+        </div>
+        <h4>Ingredients</h4>
+        <ul class="pl-ing-list">${ingHtml}</ul>
+        <h4>Steps</h4>
+        <ol class="pl-steps">${stepsHtml}</ol>
+      `;
+      el.appendChild(card);
+    });
+    $('resultsSection').style.display = 'block';
+  }
+
+  function saveToHistory(recipes){
+    const now = Date.now();
+    recipes.forEach((r, i) => {
+      recipeHistory.unshift({
+        id: `${now}-${i}`,
+        title: r.title || 'Untitled',
+        description: r.description || '',
+        meal_type: r.meal_type || '',
+        total_time_minutes: r.total_time_minutes || 0,
+        calories_per_serving: r.calories_per_serving,
+        protein_g: r.protein_g,
+        carbs_g: r.carbs_g,
+        fat_g: r.fat_g,
+        ingredients: r.ingredients || [],
+        steps: r.steps || [],
+        rating: 0,
+        savedAt: new Date().toISOString()
+      });
+    });
+    recipeHistory = recipeHistory.slice(0, 40);
+    saveHistory();
+    renderHistory();
+  }
+
+  function renderHistory(){
+    const el = $('historyList');
+    el.innerHTML = '';
+    if(recipeHistory.length === 0){
+      el.innerHTML = '<p class="pl-empty">Nothing saved yet — recipes you generate above will show up here.</p>';
+      return;
+    }
+    recipeHistory.forEach(entry => {
+      const ingHtml = (entry.ingredients || []).map(i =>
+        `<li class="${i.have ? '' : 'missing'}"><span class="pl-dot"></span>${escapeHtml(i.amount || '')} ${escapeHtml(i.name || '')}${i.have ? '' : ' — need to get'}</li>`
+      ).join('');
+      const stepsHtml = (entry.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      const metaBits = buildMetaBits(entry);
+      const starsHtml = [1,2,3,4,5].map(n =>
+        `<button type="button" class="pl-star ${n <= entry.rating ? 'filled' : ''}" data-n="${n}" aria-label="Rate ${n} star">★</button>`
+      ).join('');
+
+      const details = document.createElement('details');
+      details.className = 'pl-history-item';
+      details.innerHTML = `
+        <summary>
+          <div class="pl-history-title-row">
+            <span class="pl-history-title">${escapeHtml(entry.title)}</span>
+            <span class="pl-hint">${metaBits.map(escapeHtml).join(' · ')}</span>
+          </div>
+          <div class="pl-stars">${starsHtml}</div>
+        </summary>
+        <div class="pl-history-body">
+          <p class="pl-recipe-desc">${escapeHtml(entry.description)}</p>
+          <div class="pl-macros">
+            <div class="pl-macro"><b>${entry.calories_per_serving ?? '—'}</b>kcal</div>
+            <div class="pl-macro"><b>${entry.protein_g ?? '—'}g</b>protein</div>
+            <div class="pl-macro"><b>${entry.carbs_g ?? '—'}g</b>carbs</div>
+            <div class="pl-macro"><b>${entry.fat_g ?? '—'}g</b>fat</div>
+          </div>
+          <h4>Ingredients</h4>
+          <ul class="pl-ing-list">${ingHtml}</ul>
+          <h4>Steps</h4>
+          <ol class="pl-steps">${stepsHtml}</ol>
+          <button type="button" class="pl-history-remove">Remove from history</button>
+        </div>
+      `;
+      details.querySelectorAll('.pl-star').forEach(star => {
+        star.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const n = parseInt(star.dataset.n, 10);
+          entry.rating = entry.rating === n ? 0 : n;
+          saveHistory();
+          renderHistory();
+        });
+      });
+      details.querySelector('.pl-history-remove').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        recipeHistory = recipeHistory.filter(x => x.id !== entry.id);
+        saveHistory();
+        renderHistory();
+      });
+      el.appendChild(details);
+    });
+  }
+
+  // ---- TABS ----
+  document.querySelectorAll('.pl-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pl-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      $('tabKitchen').style.display = target === 'kitchen' ? 'block' : 'none';
+      $('tabShelf').style.display = target === 'shelf' ? 'block' : 'none';
+      $('tabHistory').style.display = target === 'history' ? 'block' : 'none';
+    });
+  });
+
+  loadState();
+  renderStaged();
+})();
+</script>
